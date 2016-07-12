@@ -50,13 +50,12 @@
 
 也可以直接sorted(D),返回的同样是排序好了的键值列表
 ### 文件
-1.文件的创建：f=open('data.txt','w')
+1.文件的创建：f=open('data.txt','w')，第一个参数为文件名与格式，第二个参数为用户对文件的操作权限。
   
 文件的按行读取一般不使用f.readline()方法，而是用文件迭代器，例如： 
 
-for line in open('data'):
-
-    print(line,end='')
+    for line in open('data'):
+        print(line,end='')
 
 2.从文件读取的数据回到脚本时是一个字符串，因此如果字符串不是我们需要的数据类型，我们需要自己去转换类型；往文件里写数据的时候，文件也不会自动的将数据转换为字符串格式，同样需要我们自己将数据进行字符串格式化。
 ## 可变性与不可变性
@@ -67,13 +66,204 @@ for line in open('data'):
 ##help(type.func)
 说明python内置函数的作用。
 ##enumerate(nums)
-遍历函数，能够同步遍历列表的序号与对象，例如：for index,value in enumerate(nums)。
+遍历函数，能够同步遍历列表的序号与对象，例如：
+    for index,value in enumerate(nums)。
 ##zip([seql, ...])
 接受一系列可迭代对象作为参数，将对象中对应的元素打包成一个个tuple（元组），然后返回由这些tuples组成的list（列表）。若传入参数的长度不等，则返回list的长度和参数中长度最短的对象相同。
 
 例如z1=[1,2,3]  z2=[3,4,5,6],则zip(z1,z2)返回的是result=[(1,3),(2,4),(3,5)];
 
-zip()配合*作用为解压，例如zip(*result)=[(1,2,3),(3,4,5)]。
+zip()配合*作用为解压，例如
+    zip(*result)=[(1,2,3),(3,4,5)]。
+##pickle模块
+pickle模块能够让我们直接在文件中存储几乎任何Python对象，能够用于文件的写入与读取。
+
+    D={'a':1,'b':2}
+    F=open('datafile.pk1','wb')
+    import pickle
+    pickle.dump(D,F)
+    F.close()
+    F=open('datafile.pk1','rb')
+    E=pickle.load(F)
+
+使用dump与load可以进行对象和字节字符串之间的相互转换
+##struct模块
+struct模块能够构造并解析打包的二进制数据，能够用于二进制文件的写入与读取
+
+    F=open('data.bin','wb')
+    import struct
+    data=struct.pack('>i4sh',7,'spam',8)
+    F.write(data)
+    F.close()
+    F.open('data.bin','rb')
+    values=struct.unpack('>i4sh',data)
+
+通过pack()和unpack()进行写入与读取，其中，函数第一个参数表示格式字符串的信息
+
+下面是格式字符串的一些字符含义
+
+<table border="1">
+<thead>
+<tr>
+<th>格式符</th>
+<th>C语言类型</th>
+<th>Python类型</th>
+<th>注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><tt>x</tt></td>
+<td>pad byte</td>
+<td>no value</td>
+<td></td>
+</tr>
+<tr>
+<td><tt>c</tt></td>
+<td><tt>char</tt></td>
+<td>string of length 1</td>
+<td></td>
+</tr>
+<tr>
+<td><tt>b</tt></td>
+<td><tt>signed char</tt></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><tt>B</tt></td>
+<td><tt>unsigned char</tt></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><tt>?</tt></td>
+<td><tt>_Bool</tt></td>
+<td>bool</td>
+<td></td>
+</tr>
+<tr>
+<td><tt>h</tt></td>
+<td><tt>short</tt></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><tt>H</tt></td>
+<td><tt>unsigned short</tt></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><tt>i</tt></td>
+<td><tt>int</tt></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><tt>I</tt></td>
+<td><tt>unsigned int</tt></td>
+<td>integer or long</td>
+<td></td>
+</tr>
+<tr>
+<td><tt>l</tt></td>
+<td><tt>long</tt></td>
+<td>integer</td>
+<td></td>
+</tr>
+<tr>
+<td><tt>L</tt></td>
+<td><tt>unsigned long</tt></td>
+<td>long</td>
+<td></td>
+</tr>
+<tr>
+<td><tt>q</tt></td>
+<td><tt>long long</tt></td>
+<td>long</td>
+<td></td>
+</tr>
+<tr>
+<td><tt>Q</tt></td>
+<td><tt>unsigned long long</tt></td>
+<td>long</td>
+<td></td>
+</tr>
+<tr>
+<td><tt>f</tt></td>
+<td><tt>float</tt></td>
+<td>float</td>
+<td></td>
+</tr>
+<tr>
+<td><tt>d</tt></td>
+<td><tt>double</tt></td>
+<td>float</td>
+<td></td>
+</tr>
+<tr>
+<td><tt>s</tt></td>
+<td><tt>char[]</tt></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><tt>p</tt></td>
+<td><tt>char[]</tt></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td><tt>P</tt></td>
+<td><tt>void *</tt></td>
+<td>long</td>
+</tr>
+</tbody>
+</table>
+
+<table border="1" class="docutils">
+<colgroup>
+<col width="20%" />
+<col width="43%" />
+<col width="18%" />
+<col width="20%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Character</th>
+<th class="head">Byte order</th>
+<th class="head">Size</th>
+<th class="head">Alignment</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td><code class="docutils literal"><span class="pre">&#64;</span></code></td>
+<td>native</td>
+<td>native</td>
+<td>native</td>
+</tr>
+<tr class="row-odd"><td><code class="docutils literal"><span class="pre">=</span></code></td>
+<td>native</td>
+<td>standard</td>
+<td>none</td>
+</tr>
+<tr class="row-even"><td><code class="docutils literal"><span class="pre">&lt;</span></code></td>
+<td>little-endian</td>
+<td>standard</td>
+<td>none</td>
+</tr>
+<tr class="row-odd"><td><code class="docutils literal"><span class="pre">&gt;</span></code></td>
+<td>big-endian</td>
+<td>standard</td>
+<td>none</td>
+</tr>
+<tr class="row-even"><td><code class="docutils literal"><span class="pre">!</span></code></td>
+<td>network (= big-endian)</td>
+<td>standard</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
 #自己碰到的问题
 1.交互模式下输入多行语句时需要进行缩进，否则会提示错误。
 
