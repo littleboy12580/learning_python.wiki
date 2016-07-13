@@ -307,6 +307,8 @@ struct模块能够构造并解析打包的二进制数据，能够用于二进�
 </tr>
 </tbody>
 </table>
+##next()函数
+next(X)相当于X.__next__，会自动调用一个对象的__next__方法；对于列表之类的不是自身的迭代器的对象需要先调用iter(X)函数来启动迭代。
 #Python语句
 ##try语句处理错误
 ```python
@@ -418,6 +420,21 @@ A = Y if X else Z
 2.continue：跳到循环开头
 
 3.循环else块：当循环正常离开时才会执行（即没有碰到break语句）
+##列表解析语句
+解析语句可以通过加入if判断，双层for循环进行嵌套
+```python
+lines = [line.rstrip() for line in open('script1.py') if line[0] == 'p']
+```
+这句话相当于
+```python
+res=[]
+for line in open('script1.py'):
+    if line[0] == 'p':
+        res.append(line.rstrip())
+```
+##迭代器
+range()支持多个迭代器，zip(),map(),filter()只支持单个迭代器
+
 #自己碰到的问题
 1.交互模式下输入多行语句时需要进行缩进，否则会提示错误。
 
