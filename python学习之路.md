@@ -391,6 +391,7 @@ object表示要打印的内容，sep表示打印内容间的分隔字符串，en
 print(x,y,z,sep='...',end='\n',file=open('data.txt','w'))
 ```
 ##判断语句
+###字典实现switch效果
 在python中没有switch或case语句，但可以通过字典来达到同样的效果
 ```python
 branch = {'spam':1.25
@@ -406,6 +407,17 @@ if choice in branch:
 else:
     pass
 ```
+###三元表达式
+```python
+A = Y if X else Z
+```
+当X为真时执行Y否则执行Z
+##循环语句
+1.break：跳过整个循环语句
+
+2.continue：跳到循环开头
+
+3.循环else块：当循环正常离开时才会执行（即没有碰到break语句）
 #自己碰到的问题
 1.交互模式下输入多行语句时需要进行缩进，否则会提示错误。
 
