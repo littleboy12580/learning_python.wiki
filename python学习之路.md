@@ -309,6 +309,25 @@ struct模块能够构造并解析打包的二进制数据，能够用于二进�
 </table>
 ##next()函数
 next(X)相当于X.__next__，会自动调用一个对象的__next__方法；对于列表之类的不是自身的迭代器的对象需要先调用iter(X)函数来启动迭代。
+##map()函数
+实现对一个序列对象中的每一个元素应用被传入的函数
+```python
+counters = [1,2,3,4]
+list(map((lambda x:x+3),counters))
+```
+最后的结果为[4,5,6,7]
+```python
+pow(3,4)  #3^4,结果为81
+list(map(pow,[1,2,3],[2,3,4]))
+```
+最后的结果为[1,8,81]
+##filter()函数
+实现从一个序列中过滤出符合特定条件的元素
+```
+list(filter((lambda x: x>0),range(-5,5))))
+```
+将lambda生成的函数应用到range产生的每个元素上，筛选出那些函数返回结果为TRUE的元素
+
 #Python语句
 ##try语句处理错误
 ```python
@@ -432,6 +451,10 @@ for line in open('script1.py'):
     if line[0] == 'p':
         res.append(line.rstrip())
 ```
+```python
+[(x,y) for x in range(5) if x % 2 == 0 for y in range(5) if y % 2 == 1]
+```
+最后的结果为[(0,1),(0,3),(2,1),(2,3),(4,1),(4,3)]
 ##迭代器
 range()支持多个迭代器，zip(),map(),filter()只支持单个迭代器
 #函数
@@ -453,6 +476,26 @@ func()
 print(X)
 ```
 此时X值为99
+##文件间的调用修改
+在导入模块之后，被导入模块的全局变量属性是可能会被修改的，如下例：
+```python
+#first.py
+X=99
+#second.py
+import first
+print(first.X)
+first.X = 88
+```
+这种文件依赖性过强的情况会导致代码不灵活，因此在文件间通信最好的办法是通过调用函数，传递参数，然后得到其返回值,如下例：
+```python
+#first.py
+X=99
+def setX(new):
+    global X
+    X = new
+#second.py
+import first
+first.setX(88)
 ##参数的引用
 python中函数参数是通过赋值传递的，函数中的参数名可以在调用时通过变量实现共享对象；因此函数中的可变对象参数的原处修改是可以影响到调用者的，就相当于C语言里的指针传递一样；而不可变对象参数即使进行了原处修改也不会影响到调用者，相当于值传递。
 ##参数的匹配扩展
@@ -498,6 +541,20 @@ func(*(1,2),**{'d':4,'c':4})
 func(1,c=3,*(2,),**{'d':4})
 ```
 上面代码结果为1 2 4 4和1 2 3 4
+###参数排序规则
+在一个函数头部，keyword-only参数必须编写在**args之前，*args之后
+##lambda表达式
+lambda表达式创建了一个之后能够调用的函数，但是它返回了一个函数而不是将这个函数赋值给了一个变量名。
+```python
+f=lambda x,y,z:x+y+z
+f(2,3,4)
+```
+默认参数也能够在lambda参数中使用
+```python
+x=(lambda a="fee",b="fie",c="foe":a+b+c)
+x("wee")
+```
+输出为'weefiefoe'
 #自己碰到的问题
 1.交互模式下输入多行语句时需要进行缩进，否则会提示错误。
 
@@ -548,3 +605,5 @@ X is Y
     X，Y = Y，X
 ```
 此时的X值为‘EGGS’，Y的值为‘SPAM’
+
+9.在Python中，map调用比等效的for循环要快两倍，而列表解析往往比map调用要稍快一些。
