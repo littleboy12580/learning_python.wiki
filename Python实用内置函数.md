@@ -231,3 +231,21 @@ list(map(pow,[1,2,3],[2,3,4]))
 list(filter((lambda x: x>0),range(-5,5))))
 ```
 将lambda生成的函数应用到range产生的每个元素上，筛选出那些函数返回结果为TRUE的元素
+## pdb调试器
+### 在运行文件的时候使用pdb
+Python内置的pdb调试器可以让程序以单步方式运行，可以随时查看运行状态，启动命令为
+```python
+python -m pdb codename.py
+```
+以参数-m pdb启动后，pdb定位到下一步要执行的代码；此时输入l可以查看代码；输入n可以单步运行代码；任何时候都可以输入   p 变量名    来查看变量；输入命令q结束调试，退出程序。
+### 在编写程序的时候使用pdb
+在编写程序的时候我们只需要import pdb，然后在可能出错的地方放一个pdb.set_trace()，就可以设置一个断点
+```python
+import pdb
+
+s = '0'
+n = int(s)
+pdb.set_trace() # 运行到这里会自动暂停
+print(10 / n)
+```
+运行代码，程序会自动在pdb.set_trace()暂停并进入pdb调试环境，可以用命令p查看变量，或者用命令c继续运行
