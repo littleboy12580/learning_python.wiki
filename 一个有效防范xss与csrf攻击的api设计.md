@@ -1,4 +1,4 @@
-关于XSS攻击与CSRF攻击的概念可以看我的这篇wiki：https://gitlab.ngbit.com/wanzeyao/my_project/wikis/%E5%85%B3%E4%BA%8Exss%E4%B8%8Ecsrf
+关于XSS攻击与CSRF攻击的概念可以看我的这篇wiki：https://github.com/littleboy12580/learning_python/wiki/%E5%85%B3%E4%BA%8Exss%E4%B8%8Ecsrf
 # 防范XSS攻击
 针对XSS攻击可以使用Session Cookie Storage，将cookie设为HttpOnly属性，这种情况下cookie都是直接由浏览器来自动发送的，客户端无法获取到cookie；对于客户端的请求，服务器端的响应应该加上Set-Cookie头部与Access-Control-Allow-Credentials头部且被设为true；相应的客户端发请求时也应该加上withCredentials = true这一条；具体实例如下：                          
 客户端request：           
