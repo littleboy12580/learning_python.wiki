@@ -32,4 +32,5 @@ update 表名 set 字段=新值,… where 条件;    #更新数据
 alter table 表名 add字段 类型 其他;    #增加字段
 alter table 表名 modify column 字段 新类型(长度);    #修改字段类型
 alter table 表名 drop 字段;    #删除字段
+alter table 表名 drop index 字段     #删除字段唯一性
 ```
