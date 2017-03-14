@@ -20,4 +20,5 @@ API Gateway需要知道每一个微服务的IP和端口；由于应用服务通�
 此外，当缓存有效时，API Gateway应该可以返回缓存，缓存可以由API Gateway自身来缓存，也可以由redis活memcached这类外部缓存来实现
 
 # 参考文档
-[微服务实战（二）：使用API Gateway](http://www.open-open.com/lib/view/open1436089902667.html)
+* [微服务实战（二）：使用API Gateway](http://www.open-open.com/lib/view/open1436089902667.html)                  
+* [微服务 Open Source API Gateway](http://www.do1618.com/archives/783)
