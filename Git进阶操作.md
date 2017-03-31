@@ -31,3 +31,6 @@ http://www.cppblog.com/deercoder/archive/2011/11/13/160007.aspx
 
 ## git show
 查询某次提交的修改内容，后面接commit id
+
+## git commit --amend
+修改某次提交的注释
