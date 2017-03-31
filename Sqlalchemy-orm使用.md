@@ -95,3 +95,15 @@ user = db_session.query(User).\
                                       filter(User.name=='user1').\
                                       first()
 ```
+
+## 使用sqlalchemy执行sql语句
+```python
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+
+engine = create_engine('postgresql+psycopg2://group:gggg@10.0.80.8:5432/group')
+DB_Session = sessionmaker(bind=engine)
+db_session = DB_Session()
+id = 123456
+result = db_session.execute('select * from post_deleted where id =%s ' % id).first()
+```
