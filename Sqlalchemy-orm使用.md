@@ -29,6 +29,10 @@ class User(Base):
     name = Column('name',String(20))
     password = Column('password',String(20))
 ```
+### 创建数据库
+```python
+Base.metadata.create_all(engine)
+```
 
 ### 创建实例
 ```python
