@@ -102,6 +102,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
 engine = create_engine('postgresql+psycopg2://group:gggg@10.0.80.8:5432/group')
+# '数据库类型+数据库驱动名称://用户名:口令@机器地址:端口号/数据库名'
 DB_Session = sessionmaker(bind=engine)
 db_session = DB_Session()
 id = 123456
