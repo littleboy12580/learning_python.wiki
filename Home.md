@@ -72,8 +72,27 @@
 ## 操作系统相关
 * [进程与线程](进程与线程)
 
+## Elasticsearch
+* [Elasticsearch概览](Elasticsearch概览)
+* [ES-Python-API](ES-Python-API)
+
+## Scrapy
+* [Scrapy概览](Scrapy概览)
+* [Scrapy-command-line-tool](Scrapy-command-line-tool)
+* [Scrapy-items](Scrapy-items)
+* [Scrapy-pipeline](Scrapy-pipeline)
+* [Scrapy-selectors](Scrapy-selectors)
+* [Scrapy-settings](Scrapy-settings)
+* [Scrapy-spiders](Scrapy-spiders)
+* [Scrapy常见异常](Scrapy常见异常)
+
 ## 其他
 * [关于xss与csrf](关于xss与csrf)
 * [一个有效防范xss与csrf攻击的api设计](一个有效防范xss与csrf攻击的api设计)
 * [跨站资源共享cors](跨站资源共享cors)
 * [itchat基本操作](itchat基本操作)
+* [API-Gateway](API-Gateway)
+* [Fsm基础](Fsm基础)
+* [Json-Web-Token](Json-Web-Token)
+* [YAML基础](YAML基础)
+* [Swagger-UI使用介绍](Swagger-UI使用介绍)
