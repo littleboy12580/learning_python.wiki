@@ -33,7 +33,7 @@ rSWamyAYwuHCo7IFAgd1oRpSP7nzL7BF5t7ItqpKViM
 * sub：该JWT所面向的用户
 * aud：接收该JWT的一方
 * exp：什么时候过期
-* ist：在什么时候签发的
+* iat：在什么时候签发的
 
 将上面的JSON对象进行base64编码可以得到下面的字符串，该字符串即为JWT的载荷（Payload）
 ```python
